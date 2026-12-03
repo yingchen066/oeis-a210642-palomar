@@ -1,8 +1,17 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["PalomarTemplate.main_result"],
-  "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": true
+  "theorem_names": [
+    "OeisA210642.a_exceptions",
+    "OeisA210642.le_a",
+    "OeisA210642.a_eq_self_iff_prime",
+    "OeisA210642.composite_window_dvd_factorial_pred",
+    "OeisA210642.a_ne_two_mul",
+    "OeisA210642.prime_and_lt_two_mul_iff_le_two_mul"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }
