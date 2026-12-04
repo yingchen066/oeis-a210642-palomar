@@ -1,6 +1,7 @@
 module
 
-public import Mathlib
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # Factorial Divisibility Lemmas for Composite Windows
