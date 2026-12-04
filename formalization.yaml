@@ -1,4 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
 
 project:
@@ -8,17 +7,15 @@ project:
     where a(n) is the least integer m > 1 such that k! is not congruent to n! modulo m
     for all 0 < k < n (posed as an open problem in google-deepmind/formal-conjectures
     Issue #8025). We prove the universal sharp lower bound n <= a(n), the exact prime
-    diagonal characterization a(n) = n <-> Prime n for all n != 4 alongside the two
-    exceptional composite values a(4) = 4 and a(6) = 9, divisibility of (n - 1)! by
-    every composite m in [2, 2n) for n >= 7 and by 2n for composite n >= 7, endpoint
-    exclusion a(n) != 2n for all n >= 2, and the unconditional logical reduction showing
-    that for all n > 6, the upper bound a(n) <= 2n automatically forces a(n) to be prime
-    and strictly less than 2n.
+    diagonal characterization a(n) = n <-> Prime n for all n != 4 alongside a(4) = 4 and
+    a(6) = 9, divisibility of (n - 1)! by every composite m in [2, 2n) for n >= 7 and by
+    2n for composite n >= 7, endpoint exclusion a(n) != 2n for n >= 2, and the equivalence
+    showing that for n > 6, a(n) <= 2n forces a(n) to be prime and strictly less than 2n.
   authors:
-    - "Inoue Fragosa"
+    - "Ying Chen"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Inoue Fragosa"
+    - "Ying Chen"
 
 classification:
   arxiv:
@@ -32,41 +29,25 @@ classification:
 sources:
   - title: "Unconditional Prime-Modulus Reduction and Composite Window Exclusion for OEIS A210642"
     authors:
-      - "Inoue Fragosa"
+      - "Ying Chen"
     type: "original-proof"
     relationship: "other"
-    note: >-
-      First presentation and machine-checked Lean 4 proof of the composite divisibility
-      theorem on [2, 2n], the universal endpoint exclusion a(n) != 2n for n >= 2, and
-      the unconditional logical reduction of the OEIS A210642 conjecture for n > 6 to
-      the upper bound a(n) <= 2n.
-  - title: "OEIS Sequence A210642: Least m > 1 such that k! == n! (mod m) for no 0 < k < n"
+    note: "First Lean 4 proof of composite exclusion on [2, 2n] and reduction of OEIS A210642."
+  - title: "OEIS Sequence A210642"
     id: "https://oeis.org/A210642"
     type: "other"
-    location: "The On-Line Encyclopedia of Integer Sequences, A210642"
     relationship: "background"
-    note: >-
-      Defines sequence A210642 and records its initial values and empirical prime-modulus
-      conjecture with composite exceptions at n = 4 and n = 6.
   - title: "google-deepmind/formal-conjectures Issue #8025: OEIS A210642"
     id: "https://github.com/google-deepmind/formal-conjectures/issues/8025"
     type: "web discussion"
     relationship: "background"
-    note: >-
-      Open formalization issue proposing OEIS A210642 for the Formal Conjectures benchmark
-      and highlighting the relationship between primality of a(n), a(n) < 2n, and a(n) <= 2n
-      for n > 6.
 
 related_formalizations: []
 
 status:
   scope: >-
-    All six headline theorems in Challenge.lean (a_exceptions, le_a, a_eq_self_iff_prime,
-    composite_window_dvd_factorial_pred, a_ne_two_mul, and prime_and_lt_two_mul_iff_le_two_mul)
-    are proved unconditionally in Solution.lean and PalomarTemplate/Basic.lean with zero
-    sorrys and only standard Lean axioms. The infinite analytic upper bound a(n) <= 2n for
-    all n > 6 remains an open number-theoretic conjecture and is explicitly not claimed as
-    proved.
+    All six theorems in Challenge.lean are proved unconditionally with zero sorrys.
+    The analytic upper bound a(n) <= 2n for all n > 6 remains open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -80,27 +61,17 @@ automation:
       models:
         - "Gemini"
       framework: "Gemini Task Mode"
-      tool_setup: >-
-        AI-assisted mathematical decomposition, Lean 4 (v4.35.0-rc2) + Mathlib proof
-        authoring, and Python 3 exact modular-factorial verification up to n = 16,000.
-  notes: >-
-    Mathematical lemmas and Lean 4 formalization were developed collaboratively with
-    Gemini under human direction and responsibility.
+      tool_setup: "AI-assisted Lean 4 (v4.35.0-rc2) + Mathlib formalization and Python verification."
+  notes: "Developed collaboratively with Gemini under human direction and responsibility."
 
 fidelity:
-  divergences: >-
-    None known for the proved theorems. For n = 0, Nat.sInf evaluates a(0) = 2 by
-    convention; for every n >= 1, OeisA210642.a n matches the OEIS A210642 definition
-    verbatim.
+  divergences: "None known for proved theorems; Nat.sInf yields a(0) = 2 by convention."
 
 review:
   status: "self-assessed"
   reviewers:
-    - "Inoue Fragosa"
-  notes: >-
-    Audited statement-by-statement against OEIS A210642 and google-deepmind/formal-conjectures
-    Issue #8025 and structured for Comparator + NanoDa verification in CI. No independent
-    external human referee review has been conducted yet.
+    - "Ying Chen"
+  notes: "Audited against OEIS A210642 and formal-conjectures Issue #8025."
 
 alignment:
   namespace: "OeisA210642"
@@ -109,34 +80,25 @@ alignment:
       lean: "OeisA210642.a_exceptions"
       module: "Solution"
       status: "proved"
-      note: "Exact computation via minimal modulus witnesses."
-    - source: "Theorem 1(a): Universal lower bound n <= a(n)"
+    - source: "Universal lower bound n <= a(n)"
       lean: "OeisA210642.le_a"
       module: "Solution"
       status: "proved"
-      note: "Holds unconditionally for all n : Nat."
-    - source: "Theorem 1(b): Exact prime characterization a(n) = n <-> Prime n for n != 4"
+    - source: "Diagonal prime characterization a(n) = n <-> Prime n for n != 4"
       lean: "OeisA210642.a_eq_self_iff_prime"
       module: "Solution"
       status: "proved"
-      note: "Characterizes all diagonal fixed points of a(n), isolating n = 4 as the sole composite fixed point."
-    - source: "Theorem 2: Composite divisibility on [2, 2n) and at 2n"
+    - source: "Composite divisibility on [2, 2n]"
       lean: "OeisA210642.composite_window_dvd_factorial_pred"
       module: "Solution"
       status: "proved"
-      note: "Proves m | (n - 1)! for every composite m in [2, 2n) when n >= 7, and 2n | (n - 1)! when n >= 7 is composite."
-    - source: "Theorem 3: Endpoint exclusion a(n) != 2n for n >= 2"
+    - source: "Endpoint exclusion a(n) != 2n for n >= 2"
       lean: "OeisA210642.a_ne_two_mul"
       module: "Solution"
       status: "proved"
-      note: "Combines prime fixed points, Theorem 2(b), and finite verification on 2 <= n <= 6."
-    - source: "Corollary 3: Equivalence of a(n) <= 2n and Prime (a n) /\\ n <= a(n) < 2n for n > 6"
+    - source: "Conjecture reduction for n > 6"
       lean: "OeisA210642.prime_and_lt_two_mul_iff_le_two_mul"
       module: "Solution"
       status: "proved"
-      note: "Reduces the full OEIS A210642 conjecture for n > 6 purely to the upper bound a(n) <= 2n."
 
-acknowledgements: >-
-  We thank the contributors to The On-Line Encyclopedia of Integer Sequences (OEIS A210642),
-  the google-deepmind/formal-conjectures maintainers (@s15n, Issue #8025), and the Lean 4,
-  Mathlib, Comparator, NanoDa, and Palomar communities.
+acknowledgements: "Thanks to OEIS contributors, google-deepmind/formal-conjectures (@s15n), Lean 4, Mathlib, Comparator, NanoDa, and Palomar."
