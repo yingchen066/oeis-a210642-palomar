@@ -32,7 +32,7 @@ sources:
       - "Ying Chen"
     type: "original-proof"
     relationship: "other"
-    note: "First Lean 4 proof of composite exclusion on [2, 2n] and reduction of OEIS A210642."
+    note: "Lean 4 formalization of composite factorial divisibility on [2, 2n] (extending the classical result that every composite m > 4 divides (m - 1)!) and the equivalent prime-modulus reduction of the OEIS A210642 conjecture."
   - title: "OEIS Sequence A210642"
     id: "https://oeis.org/A210642"
     type: "other"
